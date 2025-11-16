@@ -1,0 +1,28 @@
+@model App1.ViewModels.CourseDetailsViewModel
+@{
+    ViewData["Title"] = "Деталі курсу";
+}
+
+<h1>@Model.Title</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Опис:</strong> @Model.Description</p>
+                <p><strong>Кредити:</strong> @Model.Credits</p>
+                <p><strong>Викладач:</strong> @(Model.InstructorName ?? "Не призначено")</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Студенти на курсі</h3>
+
+@await Html.PartialAsync("_StudentList", Model.Students)
+
+<div class="mt-4">
+    <a href="@Url.Action("Create", "Enrollments", new { courseId = Model.Id })" class="btn btn-success">Додати студента</a>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Назад до списку</a>
+</div>
+

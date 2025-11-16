@@ -1,0 +1,31 @@
+@model List<App1.ViewModels.StudentViewModel>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ім'я</th>
+                <th>Прізвище</th>
+                <th>Email</th>
+                <th>Оцінка</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.FirstName</td>
+                    <td>@student.LastName</td>
+                    <td>@student.Email</td>
+                    <td>@(student.Grade.HasValue ? student.Grade.ToString() : "Не оцінено")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>На цьому курсі немає студентів</p>
+}
+

@@ -1,0 +1,64 @@
+@model List<App1.ViewModels.StudentViewModel>
+@{
+    ViewData["Title"] = "Студенти";
+}
+
+<h1>Студенти - Оновлено</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Пошук за ім'ям</label>
+                    <input type="text" name="searchName" value="@ViewBag.SearchName" placeholder="Введіть ім'я" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Пошук за email</label>
+                    <input type="text" name="searchEmail" value="@ViewBag.SearchEmail" placeholder="Введіть email" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">&nbsp;</label>
+                    <div>
+                        <button type="submit" class="btn btn-primary w-100">Пошук</button>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary w-100 mt-2">Очистити</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="@Url.Action("Create")" class="btn btn-success">Додати студента</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Дата народження</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.Email</td>
+                <td>@student.DateOfBirth.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a href="@Url.Action("Edit", new { id = student.Id })" class="btn btn-sm btn-warning">Редагувати</a>
+                        <a href="@Url.Action("Delete", new { id = student.Id })" class="btn btn-sm btn-danger">Видалити</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

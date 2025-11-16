@@ -1,0 +1,68 @@
+@model List<App1.ViewModels.CourseViewModel>
+@{
+    ViewData["Title"] = "Курси";
+}
+
+<h1>Курси</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <select name="instructorId" class="form-control">
+                        <option value="">Всі викладачі</option>
+                        @foreach (var instructor in ViewBag.Instructors)
+                        {
+                            <option value="@instructor.Id" @(ViewBag.InstructorId != null && ViewBag.InstructorId == instructor.Id ? "selected" : "")>@instructor.FirstName @instructor.LastName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <input type="number" name="minStudents" value="@ViewBag.MinStudents" placeholder="Мін. студентів" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Фільтрувати</button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary w-100 mt-2">Очистити</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="@Url.Action("Create")" class="btn btn-success">Додати курс</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Опис</th>
+            <th>Кредити</th>
+            <th>Викладач</th>
+            <th>Кількість студентів</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.Description</td>
+                <td>@course.Credits</td>
+                <td>@(course.InstructorName ?? "Не призначено")</td>
+                <td>@course.StudentsCount</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a href="@Url.Action("Details", new { id = course.Id })" class="btn btn-sm btn-info">Деталі</a>
+                        <a href="@Url.Action("Edit", new { id = course.Id })" class="btn btn-sm btn-warning">Редагувати</a>
+                        <a href="@Url.Action("Delete", new { id = course.Id })" class="btn btn-sm btn-danger">Видалити</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

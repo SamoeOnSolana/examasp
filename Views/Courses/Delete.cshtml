@@ -1,0 +1,16 @@
+@model App1.Models.Course
+@{
+    ViewData["Title"] = "Видалити курс";
+}
+
+<h1>Видалити курс</h1>
+
+<p>Ви впевнені що хочете видалити курс <strong>@Model.Title</strong>?</p>
+
+@using (Html.BeginForm("Delete", "Courses", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Відмінити</a>
+}
+

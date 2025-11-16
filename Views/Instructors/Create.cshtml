@@ -1,0 +1,37 @@
+@model App1.Models.Instructor
+@{
+    ViewData["Title"] = "Додати викладача";
+}
+
+<h1>Додати викладача</h1>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstName)
+        @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.LastName)
+        @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Department)
+        @Html.TextBoxFor(m => m.Department, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Department, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Відмінити</a>
+}
+

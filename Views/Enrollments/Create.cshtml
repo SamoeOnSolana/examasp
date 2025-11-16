@@ -1,0 +1,33 @@
+@model App1.Models.Enrollment
+@{
+    ViewData["Title"] = "Додати студента на курс";
+}
+
+<h1>Додати студента на курс: @ViewBag.Course.Title</h1>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.CourseId)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.StudentId)
+        <select name="StudentId" class="form-control" required>
+            <option value="">Оберіть студента</option>
+            @foreach (var student in ViewBag.Students)
+            {
+                <option value="@student.Id">@student.FirstName @student.LastName (@student.Email)</option>
+            }
+        </select>
+        @Html.ValidationMessageFor(m => m.StudentId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Grade)
+        @Html.EditorFor(m => m.Grade, new { htmlAttributes = new { @class = "form-control", min = 0, max = 100 } })
+        @Html.ValidationMessageFor(m => m.Grade, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="@Url.Action("Details", "Courses", new { id = Model.CourseId })" class="btn btn-secondary">Відмінити</a>
+}
+
